@@ -13,14 +13,9 @@
 
 Entries that close a roadmap item carry the roadmap phase in italics.
 
-## 2026-12-02 — Catalog mirror: deploy key
-
-- The deploy key the Cronsole catalog mirror needs is in place: a write key on `cancel-parity-site`, its private half the secret `SITE_ORG_DEPLOY_KEY` here. Nothing uses it yet; the catalog item does.
-
-_Touched: `docs/ROADMAP.md`_
-
 ## Unreleased
 
+- The deploy key the Cronsole catalog mirror needs is in place: a write key on `cancel-parity-site`, its private half the secret `SITE_ORG_DEPLOY_KEY` here (2026-12-02). Nothing uses it yet; the catalog item does.
 - `CLAUDE.md` is gone: Claude Code reads `AGENTS.md` directly.
 
 **Fixed**
