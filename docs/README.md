@@ -36,6 +36,13 @@
 | [**📦 product/**](product/README.md) | The spec with its Won't list, and the build plan that marks which slices make the MVP. |
 | [**⚖️ decisions/**](decisions/README.md) | Why it's TypeScript on Playwright, and why the report never gives a legal verdict. |
 
+## 🔧 Operations
+
+| Document | What's inside |
+|:---|:---|
+| [**❓ OPEN-QUESTIONS.md**](OPEN-QUESTIONS.md) | Decisions the scheduled jobs are waiting on, and the answers once they are given. |
+| [**🔗 UPSTREAMS.md**](UPSTREAMS.md) | Every library, runtime and platform cancel-parity depends on, and where to check each one. |
+
 <p align="right">(<a href="#docs-top">back to top</a>)</p>
 
 ---

@@ -17,6 +17,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 - The deploy key the Cronsole catalog mirror needs is in place: a write key on `cancel-parity-site`, its private half the secret `SITE_ORG_DEPLOY_KEY` here (2026-12-02). Nothing uses it yet; the catalog item does.
 - `CLAUDE.md` is gone: Claude Code reads `AGENTS.md` directly.
+- Docs sweep: the docs hub links `OPEN-QUESTIONS.md` and `UPSTREAMS.md`, which no page linked before.
 
 **Fixed**
 - A stalled screenshot no longer hangs a run. Screenshots now give up after 5s and the screen keeps `screenshot: null`. Inside `@playwright/test`, which sets no action timeout, one stalled shot used to hang `cancelParity()` until the test timeout; elsewhere it cost 30s. CI is green on `main` again, and the suite runs in about 40s instead of about 296s. *Public release*
