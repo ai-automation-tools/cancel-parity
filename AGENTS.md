@@ -37,7 +37,7 @@ Full spec: `docs/product/spec.md`. Slice order: `docs/product/build-plan.md`. De
 - Tests: `node:test` and `node:assert/strict`, files in `tests/*.test.ts`. No Jest, no Vitest.
   Mock sites and flows live under `tests/fixtures/` and are served locally by the test
   itself. The matcher gets its own test that runs through `@playwright/test`.
-- Lint: ESLint 9 flat config with `typescript-eslint` recommended, plus `tsc --noEmit`.
+- Lint: ESLint 10 flat config with `typescript-eslint` recommended, plus `tsc --noEmit`.
 - `src/cli.ts` is the bin entry; logic goes in modules that take their inputs as arguments
   (output functions, the page, the clock) so tests can call them without a process.
 - The six checks are plain DOM code run through `page.evaluate()`. Keep metric and check code
