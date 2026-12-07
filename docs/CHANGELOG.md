@@ -24,6 +24,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 **Changed**
 - CI and the Pages workflow run on the current Actions majors: `actions/checkout` v7, `actions/setup-node` v7, `actions/upload-pages-artifact` v5 and `actions/deploy-pages` v5 (node24 runtimes). `docs/UPSTREAMS.md` names them. *After public release*
+- Roadmap: the Actions-majors item is ticked. The Pages run on the merge of #25 (2026-12-02) and every `main` push since are green, `deploy-pages@v5` included. *After public release*
 - Roadmap: the honestlint decision is made (2026-11-22, Mike): release without the honestlint gate. honestlint 0.3.0 on npm, its latest release, has no `roach-motel` rule (only a planned line in its README), so the memo's reconsider condition doesn't apply. *Public release*
 
 **Added**
