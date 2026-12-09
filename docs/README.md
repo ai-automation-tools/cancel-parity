@@ -23,11 +23,14 @@
 
 ## 📏 How it measures
 
-| Document | What's inside |
+The user docs live on the docs site, not in this folder.
+
+| Page | What's inside |
 |:---|:---|
-| [**📏 screens.md**](screens.md) | What counts as a screen, a click, a typed field and a dialog, and what the runner keeps out of the report. |
-| [**🔍 checks.md**](checks.md) | The six per-screen checks, what makes each fire, their default severities and how to change them. |
-| [**⚖️ parity.md**](parity.md) | How sign-up and cancel are compared: the rule, the tolerance, payment screens, and the `toHaveCancelParity()` matcher. |
+| [**🚀 Configure and run**](https://cancel-parity.ai-automation-tools.dev/docs/usage.html) | The config file, its optional keys, every command and flag, and the exit codes. |
+| [**📏 What it counts**](https://cancel-parity.ai-automation-tools.dev/docs/screens.html) | What counts as a screen, a click, a typed field and a dialog, and what the runner keeps out of the report. |
+| [**🔍 The six checks**](https://cancel-parity.ai-automation-tools.dev/docs/checks.html) | The six per-screen checks, what makes each fire, their default severities and how to change them. |
+| [**⚖️ How the flows are compared**](https://cancel-parity.ai-automation-tools.dev/docs/parity.html) | The rule, the tolerance, payment screens, and the `toHaveCancelParity()` matcher. |
 
 ## 📦 Product and decisions
 

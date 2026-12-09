@@ -15,6 +15,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 ## Unreleased
 
+- The user docs moved to the docs site, [cancel-parity.ai-automation-tools.dev/docs/](https://cancel-parity.ai-automation-tools.dev/docs/): *Configure and run* (from the README), *What it counts*, *The six checks* and *How the flows are compared* (from `docs/screens.md`, `docs/checks.md` and `docs/parity.md`, now deleted). The README keeps install and a summary that links the pages, every link and code comment that pointed at a guide points at its page, and `AGENTS.md` has a *Docs site* section with the page map. *Upstream drift*
 - Post-release slices are built now: Mike decided (2026-12-08) that runs take Slice 4 on without waiting for the 90-day test, and `docs/product/build-plan.md` and `AGENTS.md` say so. *Next slices*
 
 - The deploy key the Cronsole catalog mirror needs is in place: a write key on `cancel-parity-site`, its private half the secret `SITE_ORG_DEPLOY_KEY` here (2026-12-02). Nothing uses it yet; the catalog item does.

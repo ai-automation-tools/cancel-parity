@@ -115,11 +115,46 @@ Carried from the spec. If a roadmap item seems to need one of these, stop and fl
 - Commit messages: plain imperative sentences ("Add the parity comparison"), no Conventional
   Commit prefixes.
 
+## Docs site
+
+The user docs live at [cancel-parity.ai-automation-tools.dev/docs/](https://cancel-parity.ai-automation-tools.dev/docs/),
+in the `ai-automation-tools/cancel-parity-site` repo's `docs/` (cloned beside this one as `../cancel-parity-site`).
+This repo has no user guide any more: `docs/` holds project docs only (roadmap, changelog, spec, decisions), and the
+README keeps install plus a summary that links the pages. A change a user can see is not finished until the page
+that describes it is true.
+
+**A change needs a docs update when it** adds a feature or changes how one behaves; fixes a bug the docs describe,
+work around or list as a limit; adds, renames or removes a config key, `.env` variable, command, flag, exit code,
+check, report field or file the run writes; or changes what the runner keeps out of a report. A refactor, a test or
+a change no user can notice needs none.
+
+| The change touches | Page in `cancel-parity-site/docs/` |
+|:---|:---|
+| The config file, its optional keys, `.env`, commands, flags, exit codes | `usage.html` |
+| What counts as a screen, click, typed field or dialog; screenshots and masking; what stays out of the report; flow outcomes | `screens.html` |
+| A check added, renamed or changed, its default severity, the findings output | `checks.html` (and its card text on `index.html`) |
+| The parity rule, tolerances, payment screens, the comparison output, `cancelParity()` and `toHaveCancelParity()` | `parity.html` |
+| A new area that fits none of these | A page of its own, in every page's sidebar, with a card on `index.html` |
+
+**How:**
+
+1. Edit the page's HTML by hand in a worktree of `../cancel-parity-site`, never its checkout. A scheduled run names
+   the site branch exactly as its own (`roadmap/auto-<date>`): the org PR sweep pairs the two by that name and merges
+   the site PR first. A new `h2`/`h3` needs an `id`, `tabindex="-1"` and an entry in the page's "On this page" list;
+   a new page goes in every page's sidebar (that repo's `AGENTS.md` says how). Never regenerate the pages from
+   Markdown: they are the source.
+2. Open the site PR, link it from this repo's PR and back. It merges with this one, first.
+3. Every PR here says **`Docs site:`** in its body: the site PR's link, or `no change` with the reason. A scheduled
+   run that can't reach `../cancel-parity-site` lists the pages and what to change under that line instead, and
+   leaves its item `- [ ]` with a note, so the docs update isn't lost.
+4. Links meant for a user (README, CLI help or error text, report output, code comments pointing at the rules) go to
+   the docs pages, deep-linking a section `id`, never to a `docs/*.md` path.
+
 ## What "done" means for a roadmap item
 
 1. The item's own text is true of the code, checked by running it.
 2. `npm run lint`, `npm test` and `npm run build` pass, and new behavior has a test.
-3. Anything the change made untrue is fixed: `README.md`, `docs/`, this file.
+3. Anything the change made untrue is fixed: `README.md`, `docs/`, the docs site's pages (*Docs site*), this file.
 4. `docs/CHANGELOG.md` has a line for it, tagged with the roadmap phase in italics, in the
    same commit that flips the box to `- [x]` with a ` — done YYYY-MM-DD: <what landed>` note.
 5. It's on a `roadmap/auto-<date>` branch with a PR into `main`. Never push to `main`.
