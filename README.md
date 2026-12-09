@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/README.md"><strong>Explore the docs »</strong></a>
+  <a href="https://cancel-parity.ai-automation-tools.dev/docs/"><strong>Explore the docs »</strong></a>
 </p>
 
 <p align="center">
@@ -61,9 +61,9 @@ It only drives the browser your functions drive. No crawler, no telemetry, no ac
 
 | Feature | Status |
 |:---|:---|
-| **Instrumented runner** | Works. `cancel-parity run` counts screens, clicks, typed fields and dialogs for each flow, with a masked screenshot per screen. What counts as a screen: [docs/screens.md](docs/screens.md). |
-| **Parity comparison** | Works. Exit 1, or a failing `expect(report).toHaveCancelParity()`, when cancel takes more screens or clicks than sign-up, with a configurable tolerance. Sign-up is reported with and without payment screens. The rule: [docs/parity.md](docs/parity.md). |
-| **Six per-screen checks** | Works. Retention offers, guilt copy, phone-only cancel, pre-checked keep boxes, cancel links at 11px or smaller, countdowns, on every screen of both flows. Phone-only cancel fails by default and the rest warn; each is configurable. The rules: [docs/checks.md](docs/checks.md). |
+| **Instrumented runner** | Works. `cancel-parity run` counts screens, clicks, typed fields and dialogs for each flow, with a masked screenshot per screen. What counts as a screen: [What it counts](https://cancel-parity.ai-automation-tools.dev/docs/screens.html). |
+| **Parity comparison** | Works. Exit 1, or a failing `expect(report).toHaveCancelParity()`, when cancel takes more screens or clicks than sign-up, with a configurable tolerance. Sign-up is reported with and without payment screens. The rule: [How the flows are compared](https://cancel-parity.ai-automation-tools.dev/docs/parity.html). |
+| **Six per-screen checks** | Works. Retention offers, guilt copy, phone-only cancel, pre-checked keep boxes, cancel links at 11px or smaller, countdowns, on every screen of both flows. Phone-only cancel fails by default and the rest warn; each is configurable. The rules: [The six checks](https://cancel-parity.ai-automation-tools.dev/docs/checks.html). |
 | **HTML report** | Works. `report.html` is one self-contained file: both flows' metrics side by side, each screen's findings and screenshot, and a coverage block saying which flows ran, at what viewport, and what wasn't observable. |
 | **Live demo** | Works. [ai-automation-tools.dev/cancel-parity](https://ai-automation-tools.dev/cancel-parity/) serves the mock StreamFlix site in `site/`, a fair and an unfair cancel flow, and both reports, rebuilt by `npm run demo` on every push to `main`. |
 
@@ -80,60 +80,17 @@ npm install --save-dev @playwright/test path/to/cancel-parity-0.0.0.tgz   # in y
 npx playwright install chromium
 ```
 
-### Configure
+### Configure and run
 
-`cancel-parity.config.mjs` (or `.js`, or `.ts` on Node 22.18+) default-exports your flows.
-The ones named `signup` and `cancel` are compared:
+Write a `cancel-parity.config.mjs` that default-exports a `signup` and a `cancel` flow
+against your staging app, put the variables it reads in a `.env` beside it
+([.env.example](.env.example) has the names), and run `npx cancel-parity run`. It writes
+`report.html` and `report.json` and exits 1 when cancel is harder than sign-up.
 
-```js
-export default {
-  baseURL: process.env.CANCEL_PARITY_BASE_URL, // your staging app, from .env
-  flows: {
-    signup: async (page) => {
-      await page.goto("/join");
-      await page.getByLabel("Email").fill(process.env.CANCEL_PARITY_TEST_EMAIL);
-      await page.getByRole("button", { name: "Start trial" }).click();
-    },
-    cancel: async (page) => {
-      await page.goto("/account");
-      await page.getByRole("button", { name: "Cancel plan" }).click();
-    },
-  },
-};
-```
-
-Put the two variables in a `.env` beside the config ([.env.example](.env.example) has the
-names); a variable already in your environment wins. Optional keys:
-
-| Key | Default | What it changes |
-|:---|:---|:---|
-| `tolerance` | `{ screens: 0, clicks: 0 }` | How many more of each metric cancel may take. Add `typedFields` or `dialogs` to compare those too. |
-| `checks` | `phone-only` fails, the rest warn | `{ "guilt-copy": "fail", "countdown-timer": "off" }`. Check names: [docs/checks.md](docs/checks.md). |
-| `paymentUrls` | screens on another origin | Which sign-up screens are payment screens. |
-| `timeout` | `60000` | Milliseconds one flow may take. |
-| `screenChangeThreshold` | `0.5` | Share of the main landmark's words that must change for an SPA update to be a new screen. |
-
-### Run
-
-```bash
-npx cancel-parity run                       # reads cancel-parity.config.*, writes cancel-parity-report/
-npx cancel-parity run --config ci.config.mjs --out reports/parity
-npx cancel-parity --help                    # or -h
-npx cancel-parity --version                 # or -v
-```
-
-`run` prints each flow's totals and findings, then the comparison, and writes
-`report.html` (one file, screenshots embedded, readable offline), `report.json` and a masked
-screenshot per screen to the `--out` folder. It exits:
-
-- **1** when cancel took more screens or clicks than sign-up plus the tolerance ("cancel took
-  4 screens, sign-up took 2 (tolerance 1)"), a check set to `fail` fired on a screen
-  (phone-only cancel by default), or a flow threw, timed out or reached no screen;
-- **2** when the config can't be found or used (an unknown check name, a bad tolerance);
-- **0** otherwise.
-
+The config file, every optional key, command and flag, and the exit codes are on the docs
+site: [Configure and run](https://cancel-parity.ai-automation-tools.dev/docs/usage.html).
 Inside `@playwright/test`, `expect(report).toHaveCancelParity()` applies the same rule; see
-[docs/parity.md](docs/parity.md).
+[In `@playwright/test`](https://cancel-parity.ai-automation-tools.dev/docs/parity.html#in-playwrighttest).
 
 ## 🧑‍💻 Quick start (for contributors)
 
@@ -174,6 +131,7 @@ The reasons are in the [spec](docs/product/spec.md).
 
 | Section | What's inside |
 |:---|:---|
+| [**📖 Docs site**](https://cancel-parity.ai-automation-tools.dev/docs/) | Configure and run, what it counts, the six checks and how the flows are compared. |
 | [**📚 docs/**](docs/README.md) | The roadmap, changelog, product spec, build plan and ADRs. |
 | [**🧩 src/**](src/README.md) | The CLI, the instrumented runner, the six checks, the comparison and the matcher. |
 | [**🌐 site/**](site/index.html) | The [live demo](https://ai-automation-tools.dev/cancel-parity/) page, and the mock StreamFlix site with a fair and an unfair cancel flow. |
@@ -183,5 +141,5 @@ The reasons are in the [spec](docs/product/spec.md).
 ---
 
 <p align="center">
-  Built with <a href="https://playwright.dev">Playwright</a> · <a href="docs/README.md">Docs</a> · <a href="LICENSE">MIT License</a>
+  Built with <a href="https://playwright.dev">Playwright</a> · <a href="https://cancel-parity.ai-automation-tools.dev/docs/">Docs</a> · <a href="LICENSE">MIT License</a>
 </p>

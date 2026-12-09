@@ -1,7 +1,7 @@
 // Compares a sign-up flow with a cancel flow, metric by metric. Pure: no
 // Playwright, so a second runner can feed it later (ADR-001). The rules are
-// written up in docs/parity.md. Every message here is evidence, never a
-// verdict (ADR-002).
+// written up in https://cancel-parity.ai-automation-tools.dev/docs/parity.html.
+// Every message here is evidence, never a verdict (ADR-002).
 
 import { findingFailures } from "./checks.ts";
 import type { FlowResult, Totals } from "./runner.ts";
