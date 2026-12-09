@@ -23,6 +23,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 - A stalled screenshot no longer hangs a run. Screenshots now give up after 5s and the screen keeps `screenshot: null`. Inside `@playwright/test`, which sets no action timeout, one stalled shot used to hang `cancelParity()` until the test timeout; elsewhere it cost 30s. CI is green on `main` again, and the suite runs in about 40s instead of about 296s. *Public release*
 
 **Changed**
+- Lint runs on ESLint 10: `eslint` `^10.16.0` and `@eslint/js` `^10.0.1` (from `^9`). The codebase needed no changes for v10's three new `recommended` rules, and `eslint .` still lints the same 26 files across `src/`, `tests/`, `scripts/` and `site/`. `docs/UPSTREAMS.md` and `AGENTS.md` name the new version. *After public release*
 - CI and the Pages workflow run on the current Actions majors: `actions/checkout` v7, `actions/setup-node` v7, `actions/upload-pages-artifact` v5 and `actions/deploy-pages` v5 (node24 runtimes). `docs/UPSTREAMS.md` names them. *After public release*
 - Roadmap: the Actions-majors item is ticked. The Pages run on the merge of #25 (2026-12-02) and every `main` push since are green, `deploy-pages@v5` included. *After public release*
 - Roadmap: the honestlint decision is made (2026-11-22, Mike): release without the honestlint gate. honestlint 0.3.0 on npm, its latest release, has no `roach-motel` rule (only a planned line in its README), so the memo's reconsider condition doesn't apply. *Public release*
