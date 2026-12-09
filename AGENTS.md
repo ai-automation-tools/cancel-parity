@@ -16,8 +16,9 @@ and an HTML report. The CLI exits 1, or `expect(result).toHaveCancelParity()` fa
 check fires at a failing severity.
 
 The bet under the project: teams that own a subscription flow will run a parity check before
-anyone makes them. The repo goes public at the MVP (Slices 0 to 3); whether post-release
-slices get built depends on a 90-day star test that is Mike's call, not yours.
+anyone makes them. The repo goes public at the MVP (Slices 0 to 3). Post-release slices (4 on) are built
+now, without waiting for the 90-day star test (Mike, 2026-12-08); whether to stop after that
+test is Mike's call, not yours.
 
 Full spec: `docs/product/spec.md`. Slice order: `docs/product/build-plan.md`. Decisions:
 `docs/decisions/`. Work queue: `docs/ROADMAP.md`.
@@ -26,8 +27,8 @@ Full spec: `docs/product/spec.md`. Slice order: `docs/product/build-plan.md`. De
 
 - TypeScript 6.0, ESM (`"type": "module"`). **npm**, not pnpm or yarn. TypeScript is pinned
   to `~6.0` because `typescript-eslint` doesn't support 7.x yet.
-- The published package supports Node 20.12+ (`engines`), and is built to `dist/`. Developing
-  it needs **Node 22.18 or newer**, because tests run `.ts` files directly; CI uses Node 22.
+- The published package supports Node 22.18+ (`engines`), and is built to `dist/`. Developing
+  it needs the same **Node 22.18 or newer**, because tests run `.ts` files directly; CI uses Node 22.
 - Sources import each other with `.ts` extensions (`import { run } from "./run.ts"`). Node
   strips types at runtime and `tsc` rewrites the extensions on build
   (`rewriteRelativeImportExtensions`). `erasableSyntaxOnly` is on: no enums, no namespaces,

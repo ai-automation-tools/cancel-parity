@@ -6,7 +6,7 @@
 
 Each slice is one roadmap feature an unattended agent can build and verify against mock flows the repo owns. No slice needs a real company's site, a real account, or a human to check it.
 
-> **MVP = Slices 0, 1, 2 and 3 plus the release gates.** Slices 0-2 are the three features that deliver the core promise end to end (run both flows, compare them, check every screen); Slice 3 is the demo and report that let a visitor see it work. The repo goes public when these and the go-live checklist are done. Everything from Slice 4 on is built after release, and only if the 90-day test in the memo says keep going.
+> **MVP = Slices 0, 1, 2 and 3 plus the release gates.** Slices 0-2 are the three features that deliver the core promise end to end (run both flows, compare them, check every screen); Slice 3 is the demo and report that let a visitor see it work. The repo goes public when these and the go-live checklist are done. Everything from Slice 4 on is built after release, without waiting for the 90-day test in the memo (Mike, 2026-12-08).
 
 ## Slice 0: walking skeleton, the instrumented runner (MVP)
 
