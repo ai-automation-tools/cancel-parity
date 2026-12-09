@@ -6,8 +6,8 @@ before proposing a feature.
 
 ## Set up and run the tests
 
-You need **Node 22.18 or newer** to develop (the tests run `.ts` files directly; the published
-package itself supports Node 20.12+). Use npm, not pnpm or yarn.
+You need **Node 22.18 or newer** to develop (the tests run `.ts` files directly), the same floor
+the published package declares in `engines`. Use npm, not pnpm or yarn.
 
 ```bash
 npm ci                            # install dependencies
