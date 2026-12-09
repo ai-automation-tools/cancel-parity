@@ -1,6 +1,6 @@
 // Turns the raw events of one flow run into screens and counts. Pure: no
 // Playwright and no DOM, so a second runner can feed it later (ADR-001).
-// The rules are written up in docs/screens.md.
+// The rules are written up in https://cancel-parity.ai-automation-tools.dev/docs/screens.html.
 
 import type { Finding } from "./checks.ts";
 
@@ -12,7 +12,7 @@ export interface Screen {
   dialogs: number;
   /** Path relative to the output folder, or null if the screen was left before it could be captured. */
   screenshot: string | null;
-  /** Checks that fired on this screen, at most one per check (docs/checks.md). */
+  /** Checks that fired on this screen, at most one per check (https://cancel-parity.ai-automation-tools.dev/docs/checks.html). */
   findings: Finding[];
 }
 

@@ -6,8 +6,8 @@ before proposing a feature.
 
 ## Set up and run the tests
 
-You need **Node 22.18 or newer** to develop (the tests run `.ts` files directly; the published
-package itself supports Node 20.12+). Use npm, not pnpm or yarn.
+You need **Node 22.18 or newer** to develop (the tests run `.ts` files directly), the same floor
+the published package declares in `engines`. Use npm, not pnpm or yarn.
 
 ```bash
 npm ci                            # install dependencies
@@ -52,7 +52,10 @@ step 4 until each has an entry for it.
    checks fire on each screen of the unfair cancel flow and that none fires on sign-up or the
    fair cancel flow. Put an instance of the pattern on an unfair cancel screen and update
    that expectation; if your rule fires on a fair screen, fix the rule, not the fixture.
-6. **`docs/checks.md`**: a row in the table saying what makes it fire and its default.
+6. **[The six checks](https://cancel-parity.ai-automation-tools.dev/docs/checks.html)** on
+   the docs site: a row in its table saying what makes it fire and its default. The page lives
+   in the site's own repo, so put the row's text in your PR body and a maintainer adds it
+   there.
 
 The report shows evidence, never a legal judgment
 ([ADR-002](docs/decisions/adr-002-evidence-not-verdicts.md)). A check's name and messages

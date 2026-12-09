@@ -53,7 +53,7 @@ A team writes (or records with `npx playwright codegen`) two short Playwright fu
 
 ## Non-functional requirements
 
-- Runs on Node 20+ with `@playwright/test` as a peer dependency `[assum: current LTS lines]`.
+- Runs on Node 22.18+ (`engines`; Node 20 reached end of life 2026-04-30) with `@playwright/test` as a peer dependency.
 - No network calls of its own: it only drives the browser the user's functions drive. No telemetry.
 - Default run of both mock flows completes in under 60 s on a GitHub-hosted runner `[assum]`.
 - Report HTML is a single self-contained file, readable offline, meeting basic accessibility (headings, contrast, alt text on screenshots).

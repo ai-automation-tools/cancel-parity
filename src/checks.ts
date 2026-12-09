@@ -1,7 +1,8 @@
 // The six per-screen checks. `scanPage` is plain DOM code with no Playwright in
 // it: the runner runs it inside the page, and any runner can call it with
 // `page.evaluate(scanPage)` (ADR-001). The rules are written up in
-// docs/checks.md. Every message is evidence, never a verdict (ADR-002).
+// https://cancel-parity.ai-automation-tools.dev/docs/checks.html. Every message
+// is evidence, never a verdict (ADR-002).
 
 export const CHECKS = ["retention-offer", "guilt-copy", "phone-only", "pre-checked-keep", "buried-cancel", "countdown-timer"] as const;
 export type CheckId = (typeof CHECKS)[number];

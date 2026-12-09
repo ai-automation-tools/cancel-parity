@@ -15,6 +15,9 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 
 ## Unreleased
 
+- The user docs moved to the docs site, [cancel-parity.ai-automation-tools.dev/docs/](https://cancel-parity.ai-automation-tools.dev/docs/): *Configure and run* (from the README), *What it counts*, *The six checks* and *How the flows are compared* (from `docs/screens.md`, `docs/checks.md` and `docs/parity.md`, now deleted). The README keeps install and a summary that links the pages, every link and code comment that pointed at a guide points at its page, and `AGENTS.md` has a *Docs site* section with the page map. *Upstream drift*
+- Post-release slices are built now: Mike decided (2026-12-08) that runs take Slice 4 on without waiting for the 90-day test, and `docs/product/build-plan.md` and `AGENTS.md` say so. *Next slices*
+
 - The deploy key the Cronsole catalog mirror needs is in place: a write key on `cancel-parity-site`, its private half the secret `SITE_ORG_DEPLOY_KEY` here (2026-12-02). Nothing uses it yet; the catalog item does.
 - `CLAUDE.md` is gone: Claude Code reads `AGENTS.md` directly.
 - Docs sweep: the docs hub links `OPEN-QUESTIONS.md` and `UPSTREAMS.md`, which no page linked before.
@@ -23,6 +26,8 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 - A stalled screenshot no longer hangs a run. Screenshots now give up after 5s and the screen keeps `screenshot: null`. Inside `@playwright/test`, which sets no action timeout, one stalled shot used to hang `cancelParity()` until the test timeout; elsewhere it cost 30s. CI is green on `main` again, and the suite runs in about 40s instead of about 296s. *Public release*
 
 **Changed**
+- The package needs Node 22.18 or newer: `engines` is `>=22.18` (from `>=20.12`; Node 20 reached end of life 2026-04-30), the same floor development and CI already use. The README badge, `AGENTS.md`, `CONTRIBUTING.md`, the spec and `docs/UPSTREAMS.md` match. *Upstream drift*
+- Lint runs on ESLint 10: `eslint` `^10.16.0` and `@eslint/js` `^10.0.1` (from `^9`). The codebase needed no changes for v10's three new `recommended` rules, and `eslint .` still lints the same 26 files across `src/`, `tests/`, `scripts/` and `site/`. `docs/UPSTREAMS.md` and `AGENTS.md` name the new version. *After public release*
 - CI and the Pages workflow run on the current Actions majors: `actions/checkout` v7, `actions/setup-node` v7, `actions/upload-pages-artifact` v5 and `actions/deploy-pages` v5 (node24 runtimes). `docs/UPSTREAMS.md` names them. *After public release*
 - Roadmap: the Actions-majors item is ticked. The Pages run on the merge of #25 (2026-12-02) and every `main` push since are green, `deploy-pages@v5` included. *After public release*
 - Roadmap: the honestlint decision is made (2026-11-22, Mike): release without the honestlint gate. honestlint 0.3.0 on npm, its latest release, has no `roach-motel` rule (only a planned line in its README), so the memo's reconsider condition doesn't apply. *Public release*
