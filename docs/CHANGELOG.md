@@ -26,6 +26,7 @@ Entries that close a roadmap item carry the roadmap phase in italics.
 - A stalled screenshot no longer hangs a run. Screenshots now give up after 5s and the screen keeps `screenshot: null`. Inside `@playwright/test`, which sets no action timeout, one stalled shot used to hang `cancelParity()` until the test timeout; elsewhere it cost 30s. CI is green on `main` again, and the suite runs in about 40s instead of about 296s. *Public release*
 
 **Changed**
+- The lockfile resolves `minimatch` 11.0.12 (from 11.0.10), the first release past two low-severity cache-key advisories, GHSA-2mvf-44v5-7m6v and GHSA-49wm-jrhm-7jr8 (dev dependency, reached only through ESLint's tooling). *Upstream drift*
 - The package needs Node 22.18 or newer: `engines` is `>=22.18` (from `>=20.12`; Node 20 reached end of life 2026-04-30), the same floor development and CI already use. The README badge, `AGENTS.md`, `CONTRIBUTING.md`, the spec and `docs/UPSTREAMS.md` match. *Upstream drift*
 - Lint runs on ESLint 10: `eslint` `^10.16.0` and `@eslint/js` `^10.0.1` (from `^9`). The codebase needed no changes for v10's three new `recommended` rules, and `eslint .` still lints the same 26 files across `src/`, `tests/`, `scripts/` and `site/`. `docs/UPSTREAMS.md` and `AGENTS.md` name the new version. *After public release*
 - CI and the Pages workflow run on the current Actions majors: `actions/checkout` v7, `actions/setup-node` v7, `actions/upload-pages-artifact` v5 and `actions/deploy-pages` v5 (node24 runtimes). `docs/UPSTREAMS.md` names them. *After public release*
